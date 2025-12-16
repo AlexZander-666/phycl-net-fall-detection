@@ -1,0 +1,77 @@
+# MCP services bundle for SCI submission (AMSNetV2)
+# Use this as a checklist for wiring MCP servers and secrets before running the paper pipeline.
+version: "1.0"
+
+base_paths:
+  data_root: "/mnt/data"
+  project_root: "/mnt/data/大创"
+  docs_root: "/mnt/data/docs"
+  journal_targets: "/mnt/data/docs/JOURNAL_TARGETS_SCI.md"
+
+services:
+  paper-mcp:
+    purpose: "Primary pipeline: sync -> evidence -> stats -> figures -> report -> Overleaf ZIP."
+    server: "paper-mcp.local:443"
+    config_file: "docs/config.toml"
+    env:
+      required: ["MCP_API_TOKEN"]
+      optional: []
+    tasks:
+      - sync_local_artifacts
+      - evidence_extraction
+      - run_statistics
+      - generate_figures
+      - build_report
+      - pack_overleaf_zip
+    artifacts:
+      - "/workspace/artifacts/amsnetv2_report.md"
+      - "/workspace/artifacts/overleaf_upload.zip"
+      - "/workspace/release_bundle/manifest.json"
+
+  overleaf:
+    purpose: "Upload the generated ZIP to Overleaf and keep human-in-loop PDF checks."
+    depends_on: paper-mcp
+    env:
+      required: ["OVERLEAF_API_TOKEN", "OVERLEAF_PROJECT_ID"]
+      optional: ["OVERLEAF_GIT_USER", "OVERLEAF_GIT_PASS"]
+    inputs:
+      - "/workspace/artifacts/overleaf_upload.zip"
+      - "/workspace/artifacts/amsnetv2_report.md"
+    notes: "Use Overleaf upload/replace; avoid shipping checkpoints or outputs."
+
+  plagiarism:
+    purpose: "API-based plagiarism/language check (iThenticate/Turnitin) once PDF is ready."
+    depends_on: paper-mcp
+    env:
+      required: ["PLAGIARISM_API_TOKEN"]
+      optional: []
+    inputs:
+      - "/workspace/artifacts/amsnetv2_report.md"
+      - "/workspace/artifacts/overleaf_upload.zip"
+
+  zenodo:
+    purpose: "Deposit release bundle to Zenodo to obtain a DOI if the journal allows."
+    depends_on: paper-mcp
+    env:
+      required: ["ZENODO_TOKEN"]
+      optional: []
+    inputs:
+      - "/workspace/release_bundle/amsnetv2_release.tar.gz"
+
+  notifications:
+    purpose: "Slack/email hooks for submission milestones."
+    env:
+      required: ["SLACK_WEBHOOK"]
+      optional: ["EMAIL_RECIPIENTS"]
+    triggers:
+      - "pack_overleaf_zip completed"
+      - "plagiarism check result posted"
+      - "zenodo upload finished"
+
+resources:
+  - "/mnt/data/docs/JOURNAL_TARGETS_SCI.md"
+  - "/mnt/data/docs/references.bib"
+  - "/mnt/data/docs/TRAINING_RESULTS_SUMMARY.md"
+  - "/mnt/data/docs/TRAINING_PROGRESS_SUMMARY.md"
+  - "/mnt/data/docs/figures"
+  - "/mnt/data/docs/tables"

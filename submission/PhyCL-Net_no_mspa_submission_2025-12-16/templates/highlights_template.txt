@@ -1,0 +1,8 @@
+Highlights
+
+- [Highlight 1: one sentence, no more than ~85 characters if Elsevier]
+- [Highlight 2]
+- [Highlight 3]
+- [Optional highlight 4]
+- [Optional highlight 5]
+

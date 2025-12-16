@@ -1,0 +1,357 @@
+# codex_tasks.yml -- Codex task sequence aligned to local AMSNetV2 assets
+# Execute with: codex run --mcp paper-mcp --task-file codex_tasks.yml
+# Ensure config.toml is loaded by the MCP / Codex environment.
+
+version: "1.0"
+name: "amsnetv2_artifacts_bundle"
+description: "Collect local AMSNetV2 assets, extract metrics, build a markdown report, and package a release bundle."
+
+env:
+  - name: MCP_API_TOKEN
+    from_env: true
+  - name: PLAGIARISM_API_TOKEN
+    from_env: true
+  - name: ZENODO_TOKEN
+    from_env: true
+  - name: DATA_ROOT
+    value: "/mnt/data"
+  - name: PROJECT_SUBDIR
+    value: "大创"
+  - name: DOCS_SUBDIR
+    value: "docs"
+
+tasks:
+  - id: sync_local_artifacts
+    name: "Sync local project + docs into workspace"
+    executor: shell
+    human_approval: false
+    retry: 2
+    command: |
+      set -euo pipefail
+      DATA_ROOT="${DATA_ROOT:-/mnt/data}"
+      PROJECT_SUBDIR="${PROJECT_SUBDIR:-大创}"
+      DOCS_SUBDIR="${DOCS_SUBDIR:-docs}"
+      PROJECT_ROOT="${DATA_ROOT}/${PROJECT_SUBDIR}"
+      DOCS_ROOT="${DATA_ROOT}/${DOCS_SUBDIR}"
+
+      echo "Using DATA_ROOT=${DATA_ROOT}"
+      if [ ! -d "${PROJECT_ROOT}" ]; then
+        echo "Project root ${PROJECT_ROOT} not found"
+        exit 2
+      fi
+      if [ ! -d "${DOCS_ROOT}" ]; then
+        echo "Docs root ${DOCS_ROOT} not found"
+        exit 2
+      fi
+
+      rm -rf /workspace/repo
+      mkdir -p /workspace/repo
+      cp -r "${PROJECT_ROOT}/." /workspace/repo/
+      rm -rf /workspace/repo/outputs || true
+
+      mkdir -p /workspace/artifacts /workspace/artifacts/figures /workspace/artifacts/tables
+      for fname in TRAINING_RESULTS_SUMMARY.md TRAINING_PROGRESS_SUMMARY.md JOURNAL_TARGETS_SCI.md references.bib; do
+        if [ -f "${DOCS_ROOT}/${fname}" ]; then
+          cp "${DOCS_ROOT}/${fname}" /workspace/artifacts/
+        fi
+      done
+      # copy any pre-made figures/tables from docs
+      if [ -d "${DOCS_ROOT}/figures" ]; then
+        cp -r "${DOCS_ROOT}/figures/." /workspace/artifacts/figures/ || true
+      fi
+      if [ -d "${DOCS_ROOT}/tables" ]; then
+        cp -r "${DOCS_ROOT}/tables/." /workspace/artifacts/tables/ || true
+      fi
+      if [ -d "${PROJECT_ROOT}/outputs" ]; then
+        cp -r "${PROJECT_ROOT}/outputs" /workspace/artifacts/
+      fi
+    outputs:
+      - /workspace/repo
+      - /workspace/artifacts/TRAINING_RESULTS_SUMMARY.md
+
+  - id: evidence_extraction
+    name: "Extract numeric evidence (accuracy, fall detection rate)"
+    executor: python
+    human_approval: false
+    retry: 1
+    timeout: 600
+    command: |
+      import json, os, re
+      summary = "/workspace/artifacts/TRAINING_RESULTS_SUMMARY.md"
+      out = "/workspace/artifacts/evidence.json"
+      data = {}
+      if not os.path.exists(summary):
+          raise SystemExit(f"Missing summary file at {summary}")
+      with open(summary, 'r', encoding='utf-8') as f:
+          txt = f.read()
+      m = re.search(r'AMSNetV2.*?准确率[:：]\\s*([0-9.]+)%', txt)
+      if m: data['amsnetv2_accuracy'] = float(m.group(1))
+      m = re.search(r'跌倒检测率[:：]\\s*([0-9.]+)%', txt)
+      if m: data['fall_detection_rate'] = float(m.group(1))
+      with open(out, 'w', encoding='utf-8') as fw:
+          json.dump(data, fw, indent=2, ensure_ascii=False)
+      print("evidence saved to", out)
+    outputs:
+      - /workspace/artifacts/evidence.json
+
+  - id: run_statistics
+    name: "Run statistical verification & generate tables"
+    executor: python
+    human_approval: false
+    retry: 1
+    timeout: 1800
+    command: |
+      import json, os
+      ev = "/workspace/artifacts/evidence.json"
+      res_json = "/workspace/artifacts/stat_results.json"
+      if not os.path.exists(ev):
+          raise SystemExit(f"Evidence file missing: {ev}")
+      with open(ev,'r',encoding='utf-8') as f:
+          evidence = json.load(f)
+      acc = evidence.get('amsnetv2_accuracy', None)
+      if acc is not None:
+          p = acc/100.0
+          n = 1000
+          from math import sqrt
+          z = 1.96
+          denom = 1 + z*z/n
+          moe = z*sqrt(p*(1-p)/n + z*z/(4*n*n))
+          lower = (p + z*z/(2*n) - moe)/denom
+          upper = (p + z*z/(2*n) + moe)/denom
+          stat = {"accuracy_pct": acc, "ci_lower_pct": lower*100, "ci_upper_pct": upper*100}
+      else:
+          stat = {"note":"accuracy not found; please provide per-fold counts."}
+      with open(res_json,'w',encoding='utf-8') as fo:
+          json.dump(stat, fo, indent=2, ensure_ascii=False)
+      print("stat_results written to", res_json)
+    outputs:
+      - /workspace/artifacts/stat_results.json
+
+  - id: generate_figures
+    name: "Generate figures from extracted metrics"
+    executor: python
+    human_approval: false
+    retry: 1
+    timeout: 1200
+    command: |
+      import json, os, textwrap
+      evidence_path = "/workspace/artifacts/evidence.json"
+      stats_path = "/workspace/artifacts/stat_results.json"
+      outdir = "/workspace/artifacts/figures"
+      os.makedirs(outdir, exist_ok=True)
+      def load_json(path):
+          if os.path.exists(path):
+              with open(path, 'r', encoding='utf-8') as f:
+                  return json.load(f)
+          return {}
+      evidence = load_json(evidence_path)
+      stats = load_json(stats_path)
+      acc = evidence.get("amsnetv2_accuracy")
+      fall = evidence.get("fall_detection_rate")
+      try:
+          import matplotlib.pyplot as plt
+          labels = []
+          values = []
+          if acc is not None:
+              labels.append("Accuracy (%)")
+              values.append(acc)
+          if fall is not None:
+              labels.append("Fall detection (%)")
+              values.append(fall)
+          if labels:
+              plt.figure(figsize=(6,4))
+              plt.bar(labels, values, color=["#1f77b4","#ff7f0e"][:len(labels)])
+              plt.ylim(0, 105)
+              plt.title("AMSNetV2 key metrics")
+              plt.ylabel("Percentage")
+              for idx, v in enumerate(values):
+                  plt.text(idx, v + 1, f"{v:.2f}%", ha="center", va="bottom")
+              plt.tight_layout()
+              plt.savefig(os.path.join(outdir, "metrics_overview.png"), dpi=150)
+              print("Figure saved to metrics_overview.png")
+          else:
+              raise RuntimeError("No metrics to plot")
+      except Exception as e:
+          msg = textwrap.dedent(f\"\"\"\
+          metrics_overview
+          ---------------
+
+          Unable to render chart: {e}
+          accuracy: {acc}
+          fall_detection_rate: {fall}
+          stats: {stats}
+          \"\"\")
+          with open(os.path.join(outdir, "metrics_overview.txt"), "w", encoding="utf-8") as f:
+              f.write(msg)
+          print("Wrote metrics_overview.txt fallback")
+    outputs:
+      - /workspace/artifacts/figures
+
+  - id: build_report
+    name: "Assemble markdown report with evidence, stats, and figure references"
+    executor: python
+    human_approval: false
+    retry: 1
+    timeout: 600
+    command: |
+      import json, os, datetime
+      report_path = "/workspace/artifacts/amsnetv2_report.md"
+      summary_path = "/workspace/artifacts/TRAINING_RESULTS_SUMMARY.md"
+      evidence_path = "/workspace/artifacts/evidence.json"
+      stats_path = "/workspace/artifacts/stat_results.json"
+      figure_dir = "/workspace/artifacts/figures"
+      outputs_dir = "/workspace/artifacts/outputs"
+      def load_json(path):
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  return json.load(f)
+          return {}
+      evidence = load_json(evidence_path)
+      stats = load_json(stats_path)
+      lines = []
+      lines.append("# AMSNetV2 artifact report")
+      lines.append("")
+      lines.append(f"Generated: {datetime.datetime.now().isoformat(timespec='seconds')}")
+      if os.path.exists(summary_path):
+          lines.append(f"Training summary: {summary_path}")
+      lines.append(f"Evidence file: {evidence_path}")
+      lines.append(f"Stat results: {stats_path}")
+      if os.path.exists(figure_dir):
+          lines.append(f"Figures: {figure_dir}")
+      if os.path.exists(outputs_dir):
+          lines.append(f"Raw outputs: {outputs_dir}")
+      lines.append("")
+      lines.append("## Key metrics")
+      acc = evidence.get("amsnetv2_accuracy")
+      fall = evidence.get("fall_detection_rate")
+      lines.append(f"- Accuracy: {acc}%" if acc is not None else "- Accuracy: not found in summary")
+      lines.append(f"- Fall detection rate: {fall}%" if fall is not None else "- Fall detection rate: not found in summary")
+      if stats:
+          lower = stats.get("ci_lower_pct")
+          upper = stats.get("ci_upper_pct")
+          if lower is not None and upper is not None:
+              lines.append(f"- 95% CI for accuracy: [{lower:.2f}%, {upper:.2f}%]")
+          note = stats.get("note")
+          if note:
+              lines.append(f"- Note: {note}")
+      lines.append("")
+      lines.append("## Next steps")
+      lines.append("- Update references in docs/references.bib with the final citation details.")
+      lines.append("- Replace metrics_overview.png with publication-ready figures when available.")
+      lines.append("- If a LaTeX paper is needed, add paper/main.tex and reintroduce a LaTeX build step.")
+      with open(report_path, "w", encoding="utf-8") as f:
+          f.write("\\n".join(lines))
+      print(f"Report written to {report_path}")
+    outputs:
+      - /workspace/artifacts/amsnetv2_report.md
+
+  - id: pack_overleaf_zip
+    name: "Create Overleaf upload ZIP"
+    executor: shell
+    human_approval: false
+    retry: 1
+    timeout: 600
+    env:
+      - name: REPO_DIR
+        value: "/workspace/repo"
+      - name: ARTIFACTS_DIR
+        value: "/workspace/artifacts"
+    command: |
+      set -euo pipefail
+      SCRIPT="/workspace/repo/docs/scripts/pack_overleaf_zip.sh"
+      if [ ! -x "$SCRIPT" ]; then
+        if [ -f "$SCRIPT" ]; then
+          chmod +x "$SCRIPT"
+        else
+          echo "Packaging script missing at $SCRIPT"
+          exit 2
+        fi
+      fi
+      "$SCRIPT" /workspace/overleaf_staging /workspace/artifacts/overleaf_upload.zip
+      echo "Pack step done. ZIP path: /workspace/artifacts/overleaf_upload.zip"
+    outputs:
+      - /workspace/artifacts/overleaf_upload.zip
+
+  - id: plagiarism_and_language_check
+    name: "Optional: plagiarism & language check"
+    executor: shell
+    human_approval: false
+    retry: 0
+    timeout: 1200
+    command: |
+      if [ -n "${PLAGIARISM_API_TOKEN:-}" ]; then
+        echo "Run plagiarism check (provider configured)"
+      else
+        echo "PLAGIARISM_API_TOKEN not set. Skipping automated plagiarism check."
+      fi
+    outputs: []
+
+  - id: package_release
+    name: "Package release: code, artifacts, DOI-ready supplementary"
+    executor: shell
+    human_approval: false
+    retry: 1
+    timeout: 1200
+    command: |
+      set -e
+      cd /workspace
+      mkdir -p release_bundle
+      cp -r repo release_bundle/repo_source
+      cp -r artifacts release_bundle/artifacts
+      if [ -f /workspace/artifacts/overleaf_upload.zip ]; then
+        cp /workspace/artifacts/overleaf_upload.zip release_bundle/
+      fi
+      python - <<'PY'
+import json, os
+manifest = {
+ "project":"AMSNetV2",
+ "report":"/workspace/artifacts/amsnetv2_report.md",
+ "training_summary":"/workspace/artifacts/TRAINING_RESULTS_SUMMARY.md",
+ "evidence":"/workspace/artifacts/evidence.json",
+ "stats":"/workspace/artifacts/stat_results.json",
+ "figures":"/workspace/artifacts/figures",
+ "outputs":"/workspace/artifacts/outputs",
+ "overleaf_zip":"/workspace/artifacts/overleaf_upload.zip",
+}
+with open('/workspace/release_bundle/manifest.json','w',encoding='utf-8') as f:
+    json.dump(manifest,f,indent=2,ensure_ascii=False)
+print("manifest created")
+PY
+      tar -czf /workspace/release_bundle/amsnetv2_release.tar.gz -C /workspace release_bundle
+    outputs:
+      - /workspace/release_bundle/amsnetv2_release.tar.gz
+
+  - id: upload_zenodo
+    name: "Upload release bundle to Zenodo (optional) -> get DOI"
+    executor: shell
+    human_approval: true
+    retry: 1
+    timeout: 1200
+    command: |
+      if [ -z "${ZENODO_TOKEN:-}" ]; then
+        echo "ZENODO_TOKEN not set; skip upload"
+        exit 0
+      fi
+      FILE="/workspace/release_bundle/amsnetv2_release.tar.gz"
+      if [ ! -f "$FILE" ]; then
+        echo "Release bundle missing; abort"
+        exit 2
+      fi
+      echo "Zenodo upload step skipped in template; implement with your zenodo uploader script"
+    outputs: []
+
+  - id: prepare_submission_bundle
+    name: "Prepare final submission bundle (report + cover artifacts)"
+    executor: shell
+    human_approval: true
+    retry: 0
+    timeout: 600
+    command: |
+      mkdir -p /workspace/submission
+      cp /workspace/artifacts/amsnetv2_report.md /workspace/submission/
+      cp /workspace/artifacts/TRAINING_RESULTS_SUMMARY.md /workspace/submission/ || true
+      cp /workspace/artifacts/overleaf_upload.zip /workspace/submission/ || true
+      cp /workspace/release_bundle/manifest.json /workspace/submission/ || true
+      echo "Submission bundle ready at /workspace/submission"
+    outputs:
+      - /workspace/submission

@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+target/
+*.egg-info/
+
+# Logs
+*.log
+logs/perf.csv
+logs/latest_simulation.jsonl
+logs/simulator_summary.json
+logs/summary.json
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+
+# Frontend
+frontend/**/build/
+frontend/**/.dart_tool/
+frontend/**/ios/
+frontend/**/android/
+frontend/**/web/
+frontend/**/.next/
+frontend/**/.turbo/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+frontend/**/.env
+frontend/**/.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# Project specific
+fast_loop_mock
+*.bin.bak
+submission/*bundle*.zip
+submission/*outputs*.zip
+.claude/
+大创/.claude/
+大创/.kiro/
+
+# Plan and spec documents (internal use only)
+docs/specs/
+docs/execution_plan.md
+docs/business_model.md
+docs/CLAUDE.md
+docs/errors.md
+github.plan.md
+*.plan.md

@@ -1,0 +1,193 @@
+run,run_dir,ckpt,param_count
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA01.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA02.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA04.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA05.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA06.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA09.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA10.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA11.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA17.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA18.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA19.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed123_loso_SA21.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA01.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA02.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA04.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA05.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA06.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA09.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA10.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA11.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA17.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA18.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA19.pth,1656536
+AMSNetV2,大创\outputs\stage1_amsv2_final,大创\outputs\stage1_amsv2_final\ckpt_best_seed42_loso_SA21.pth,1656536
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA01.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA02.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA04.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA05.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA06.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA09.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA10.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA11.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA17.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA18.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA19.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed123_loso_SA21.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA01.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA02.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA04.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA05.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA06.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA09.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA10.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA11.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA17.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA18.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA19.pth,40918
+InceptionTime,大创\outputs\stage1_inceptiontime_final,大创\outputs\stage1_inceptiontime_final\ckpt_best_seed42_loso_SA21.pth,40918
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA01.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA02.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA04.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA05.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA06.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA09.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA10.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA11.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA17.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA18.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA19.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed123_loso_SA21.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA01.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA02.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA04.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA05.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA06.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA09.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA10.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA11.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA17.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA18.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA19.pth,101258
+TCN,大创\outputs\stage1_tcn_final,大创\outputs\stage1_tcn_final\ckpt_best_seed42_loso_SA21.pth,101258
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA01.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA02.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA04.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA05.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA06.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA09.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA10.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA11.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA17.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA18.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA19.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed123_loso_SA21.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA01.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA02.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA04.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA05.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA06.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA09.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA10.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA11.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA17.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA18.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA19.pth,200322
+Transformer,大创\outputs\stage1_transformer_final,大创\outputs\stage1_transformer_final\ckpt_best_seed42_loso_SA21.pth,200322
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA01.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA02.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA04.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA05.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA06.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA09.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA10.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA11.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA17.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA18.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA19.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed123_loso_SA21.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA01.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA02.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA04.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA05.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA06.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA09.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA10.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA11.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA17.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA18.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA19.pth,14404
+ResNet,大创\outputs\stage1_resnet_final,大创\outputs\stage1_resnet_final\ckpt_best_seed42_loso_SA21.pth,14404
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA01.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA02.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA04.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA05.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA06.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA09.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA10.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA11.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA17.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA18.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA19.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed123_loso_SA21.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA01.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA02.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA04.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA05.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA06.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA09.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA10.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA11.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA17.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA18.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA19.pth,531970
+LSTM,大创\outputs\stage1_lstm_final,大创\outputs\stage1_lstm_final\ckpt_best_seed42_loso_SA21.pth,531970
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA01.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA02.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA04.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA05.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA06.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA09.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA10.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA11.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA17.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA18.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA19.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed123_loso_SA21.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA01.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA02.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA04.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA05.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA06.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA09.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA10.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA11.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA17.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA18.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA19.pth,1048880
+No MSPA (fixed),大创\outputs\rerun_ablation_no_mspa_final,大创\outputs\rerun_ablation_no_mspa_final\ckpt_best_seed42_loso_SA21.pth,1048880
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA01.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA02.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA04.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA05.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA06.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA09.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA10.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA11.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA17.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA18.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA19.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed123_loso_SA21.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA01.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA02.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA04.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA05.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA06.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA09.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA10.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA11.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA17.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA18.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA19.pth,1656536
+No TFCL (fixed),大创\outputs\rerun_ablation_no_tfcl_final,大创\outputs\rerun_ablation_no_tfcl_final\ckpt_best_seed42_loso_SA21.pth,1656536

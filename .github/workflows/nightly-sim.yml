@@ -1,0 +1,37 @@
+name: Nightly Edge Simulation
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    env:
+      AGENT_DISABLE_LLM: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Run simulator
+        run: |
+          python scripts/simulate_edge_node.py \
+            --config configs/rk3588.yml \
+            --duration 60 \
+            --gateway \
+            --perf-csv logs/perf.csv \
+            --metrics logs/simulator_summary.json \
+            | tee sim.log
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-sim-artifacts
+          path: |
+            sim.log
+            logs/perf.csv
+            logs/latest_simulation.jsonl
+            logs/simulator_summary.json

@@ -1,0 +1,4 @@
+flower_topic: cloud/federated/tasks
+dp_noise: 1.0
+analytics_table: federated_rounds
+ota_bucket: ota-artifacts

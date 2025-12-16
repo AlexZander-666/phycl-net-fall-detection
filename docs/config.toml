@@ -1,0 +1,134 @@
+# config.toml -- MCP / Connectors / Executors / Security template
+# Filled known values: git repo URL and local artifact paths.
+# Fill all remaining placeholders (tokens, endpoints, keys) before execution.
+
+########################################
+# MCP Server (MCP 服务端信息)
+########################################
+[mcp.server]
+host = "paper-mcp.local"            # replace if your MCP host differs
+port = 443
+tls = true
+auth_method = "token"               # token / oauth2
+auth_token_env = "MCP_API_TOKEN"    # expect token in env var
+audit_log_path = "/var/log/mcp/audit.log"
+rate_limit_per_minute = 120
+
+########################################
+# Connectors (数据源连接器)
+########################################
+[connectors.git]
+type = "git"
+repo_url = "/mnt/data/大创"                  # local working copy for this project
+default_branch = "main"
+ssh_key_path = "~/.ssh/id_rsa_codex"        # adjust if using ssh
+read_only = false
+
+[connectors.artifacts]
+type = "filesystem"
+# root containing docs/ (summaries) and 大创/outputs (models & logs)
+path = "/mnt/data"
+read_only = true
+
+[connectors.s3]
+type = "s3"
+enabled = false
+endpoint = "REPLACE_S3_ENDPOINT"
+bucket = "amsnetv2-artifacts"
+access_key_env = "S3_ACCESS_KEY"
+secret_key_env = "S3_SECRET_KEY"
+use_ssl = true
+
+[connectors.mlflow]
+type = "mlflow"
+enabled = false
+endpoint = "REPLACE_MLFLOW_ENDPOINT"
+api_token_env = "MLFLOW_API_TOKEN"
+
+[connectors.reference_manager]
+type = "bibtex"
+bibfile_path = "/mnt/data/docs/references.bib"
+
+[connectors.overleaf]
+type = "overleaf"
+enabled = false
+project_id = "REPLACE_OVERLEAF_PROJECT_ID"
+api_token_env = "OVERLEAF_API_TOKEN"
+
+[connectors.zenodo]
+type = "zenodo"
+enabled = false
+api_token_env = "ZENODO_TOKEN"
+deposit_bucket = "REPLACE"
+
+########################################
+# Executors (可执行器配置)
+########################################
+[executors.python]
+enabled = true
+image = "python:3.11-slim"
+workspace = "/workspace"
+allowed_packages = [
+  "numpy","scipy","pandas","matplotlib","scikit-learn",
+  "torch","tqdm","seaborn","statsmodels","joblib"
+]
+timeout_seconds = 3600
+
+[executors.shell]
+enabled = true
+shell = "/bin/bash"
+allowed_commands = [
+  "git","pytest","pdflatex","xelatex","docker","make","curl","aws","mlflow",
+  "tar","cp","rm","zip","unzip","find","sed","du","rsync","date"
+]
+timeout_seconds = 1800
+
+[executors.latex]
+enabled = true
+image = "texlive/texlive:latest"
+compile_cmd = "pdflatex -interaction=nonstopmode -halt-on-error main.tex"
+
+[executors.plagiarism_check]
+enabled = false
+provider = "iThenticate"
+
+########################################
+# Security & Policy
+########################################
+[security]
+sandbox_enabled = true
+max_concurrent_tasks = 3
+allowed_user_roles = ["codex_agent","paper_writer","admin"]
+human_approval_required_for = ["submit_to_journal","final_publish","upload_zenodo"]
+log_level = "INFO"
+
+[security.file_permissions]
+git_write_branch = "drafts/codex"
+
+########################################
+# Notifications (可选)
+########################################
+[notifications]
+email_notifications = true
+email_recipients = ["you@example.com"]
+slack_webhook = "REPLACE_SLACK_WEBHOOK"
+
+########################################
+# Defaults for paper generation
+########################################
+[paper_defaults]
+project_shortname = "AMSNetV2"
+main_data_summary = "/mnt/data/docs/TRAINING_RESULTS_SUMMARY.md"
+figures_dir = "/mnt/data/docs/figures"
+tables_dir = "/mnt/data/docs/tables"
+supplementary_dir = "/mnt/data/docs/supplementary"
+bibtex = "/mnt/data/docs/references.bib"
+default_template = "ieee"
+target_journal = ""
+
+[paths]
+data_root = "/mnt/data"
+docs_root = "/mnt/data/docs"
+project_root = "/mnt/data/大创"
+training_summary = "/mnt/data/docs/TRAINING_RESULTS_SUMMARY.md"
+outputs_root = "/mnt/data/大创/outputs"

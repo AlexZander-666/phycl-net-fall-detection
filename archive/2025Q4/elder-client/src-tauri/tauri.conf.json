@@ -1,0 +1,18 @@
+{
+  "productName": "elder-client",
+  "version": "0.1.0",
+  "identifier": "com.v2.elderclient",
+  "build": {
+    "frontendDist": "../dist",
+    "devPath": "http://localhost:4173"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Elder Companion",
+        "width": 1024,
+        "height": 768
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+run_name,run_dir,status,reasons,missing_artifacts
+AMSNetV2,大创/outputs\stage1_amsv2_final,PASS,,
+InceptionTime,大创/outputs\stage1_inceptiontime_final,PASS,,
+TCN,大创/outputs\stage1_tcn_final,PASS,,
+Transformer,大创/outputs\stage1_transformer_final,PASS,,
+ResNet,大创/outputs\stage1_resnet_final,PASS,,
+LSTM,大创/outputs\stage1_lstm_final,PASS,,
+No MSPA (fixed),大创/outputs\rerun_ablation_no_mspa_final,PASS,,
+No TFCL (fixed),大创/outputs\rerun_ablation_no_tfcl_final,PASS,,

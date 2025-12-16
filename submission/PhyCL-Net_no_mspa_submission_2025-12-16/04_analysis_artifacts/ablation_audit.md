@@ -1,0 +1,211 @@
+# Ablation audit report
+
+- Total runs inspected: 54
+- PASS: 3
+- FAIL: 44
+- UNKNOWN: 7
+
+## Failing runs
+- **ablation_freq_only** (大创\outputs\ablation_freq_only)
+  - Reasons: ablation[center]=True expected False; ablation[dks]=True expected False; ablation[faa]=True expected False; ablation[tfcl]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': True, 'dks': False, 'faa': False, 'tfcl': False, 'center': False}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **ablation_no_dks** (大创\outputs\ablation_no_dks)
+  - Reasons: ablation[dks]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': True, 'dks': False, 'faa': True, 'tfcl': True, 'center': True}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **ablation_no_dks_bs512_smoke** (大创\outputs\ablation_no_dks_bs512_smoke)
+  - Reasons: ablation[dks]=True expected False; no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.; Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Expected: {'mspa': True, 'dks': False, 'faa': True, 'tfcl': True, 'center': True}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **ablation_no_faa** (大创\outputs\ablation_no_faa)
+  - Reasons: ablation[faa]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': True, 'dks': True, 'faa': False, 'tfcl': True, 'center': True}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **ablation_no_mspa** (大创\outputs\ablation_no_mspa)
+  - Reasons: ablation[mspa]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': False, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **ablation_no_mspa_rerun** (大创\outputs\rerun_ablation_2025-12-14_14-51-07\ablation_no_mspa_rerun)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Expected: {'mspa': False, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Observed: {'mspa': False, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **ablation_no_tfcl** (大创\outputs\ablation_no_tfcl)
+  - Reasons: ablation[tfcl]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': False, 'center': True} | use_tfcl=False
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **ablation_no_tfcl_rerun** (大创\outputs\rerun_ablation_no_tfcl_2025-12-14_15-37-50\ablation_no_tfcl_rerun)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Expected: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': False, 'center': True} | use_tfcl=False
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': False, 'center': True}
+- **ablation_time_only** (大创\outputs\ablation_time_only)
+  - Reasons: ablation[center]=True expected False; ablation[faa]=True expected False; ablation[mspa]=True expected False; ablation[tfcl]=True expected False
+  - Suggested actions: Fix ablation spec parsing (or rerun) before using this result in ablation claims.
+  - Expected: {'mspa': False, 'dks': True, 'faa': False, 'tfcl': False, 'center': False}
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42,123 | loso:seed123=12;seed42=12 | split:seed123=12;seed42=12
+- **dryrun_warmup_check** (大创\outputs\dryrun_warmup_check)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True}
+- **loso_ca_ema_mca** (大创\outputs\loso_ca_ema_mca)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **loso_full_4090** (大创\outputs\loso_full_4090)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **loso_quick_test** (大创\outputs\loso_quick_test)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **lstm** (大创\outputs\baselines\lstm)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **no_dks** (大创\outputs\ablation\no_dks)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **no_faa** (大创\outputs\ablation\no_faa)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **no_mspa** (大创\outputs\ablation\no_mspa)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **rerun_ablation_no_tfcl_restart** (大创\outputs\rerun_ablation_no_tfcl_restart)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Expected: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': False, 'center': True} | use_tfcl=False
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': False, 'center': True}
+- **resnet** (大创\outputs\baselines\resnet)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **sisfall_loso_stft** (大创\outputs\sisfall_loso_stft)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **sisfall_loso_stft_fast** (大创\outputs\sisfall_loso_stft_fast)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **smoke_tf** (大创\outputs\smoke_tf)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_amsv2** (大创\outputs\stage1_amsv2)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_amsv2_extreme** (大创\outputs\stage1_amsv2_extreme)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_amsv2_opt** (大创\outputs\stage1_amsv2_opt)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_lstm** (大创\outputs\stage1_lstm)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_lstm_opt** (大创\outputs\stage1_lstm_opt)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_resnet** (大创\outputs\stage1_resnet)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **stage1_resnet_opt** (大创\outputs\stage1_resnet_opt)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **tcn** (大创\outputs\baselines\tcn)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **test_ablation_dryrun** (大创\outputs\test_ablation_dryrun)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_ablation_dryrun2** (大创\outputs\test_ablation_dryrun2)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_dryrun** (大创\outputs\test_dryrun)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **test_dryrun_full** (大创\outputs\test_dryrun_full)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_dryrun_full2** (大创\outputs\test_dryrun_full2)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_dryrun_full3** (大创\outputs\test_dryrun_full3)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **test_dryrun_full4** (大创\outputs\test_dryrun_full4)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_liteams** (大创\outputs\test_liteams)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_profile** (大创\outputs\test_profile)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_profile2** (大创\outputs\test_profile2)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_run_tmp** (大创\outputs\test_run_tmp)
+  - Reasons: split_stats_seed42.json fold test missing subjects for test; split_stats_seed42.json fold test missing subjects for train; split_stats_seed42.json fold test missing subjects for val; split_stats_seed42.json fold train missing subjects for test; split_stats_seed42.json fold train missing subjects for train; split_stats_seed42.json fold train missing subjects for val; split_stats_seed42.json fold val missing subjects for test; split_stats_seed42.json fold val missing subjects for train; split_stats_seed42.json fold val missing subjects for val; split_stats_seed42.json has 3 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | split:seed42=3
+- **test_sisfall_loso2** (大创\outputs\test_sisfall_loso2)
+  - Reasons: loso_results_seed42.json has 2 folds (expected 12); split_stats_seed42.json has 2 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | loso:seed42=2 | split:seed42=2
+- **test_sisfall_loso3** (大创\outputs\test_sisfall_loso3)
+  - Reasons: no loso_results_seed*.json or split_stats_seed*.json found
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+- **test_sisfall_loso4** (大创\outputs\test_sisfall_loso4)
+  - Reasons: loso_results_seed42.json has 1 folds (expected 12); split_stats_seed42.json has 1 folds (expected 12)
+  - Suggested actions: Verify loso_results/split_stats completeness (12 folds with subjects) or regenerate summaries.
+  - Observed: {'mspa': True, 'dks': True, 'faa': True, 'tfcl': True, 'center': True}
+  - Seeds/Folds: 42 | loso:seed42=1 | split:seed42=1

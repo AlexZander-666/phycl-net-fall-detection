@@ -1,0 +1,11 @@
+run,run_dir,seed,seed_start,seed_end,seed_duration_seconds,model,batch_size,epochs_cfg,window_size,stride,num_workers,amp,weighted_loss
+AMSNetV2,大创\outputs\stage1_amsv2_final,42,2025-12-07 22:13:51.676000,2025-12-08 09:08:04.562000,39252.886,amsv2,256,50,512,256,8,True,True
+AMSNetV2,大创\outputs\stage1_amsv2_final,123,2025-12-08 09:08:04.649000,2025-12-09 00:30:39.948000,55355.299,amsv2,256,50,512,256,8,True,True
+Time-only,大创\outputs\ablation_time_only,42,2025-12-12 18:13:51.509000,2025-12-13 08:22:20.901000,50909.392,amsv2,128,50,512,256,1,True,True
+Time-only,大创\outputs\ablation_time_only,123,2025-12-12 21:54:03.429000,2025-12-13 15:21:22.363000,62838.934,amsv2,128,50,512,256,1,True,True
+No TFCL,大创\outputs\ablation_no_tfcl,42,2025-12-08 15:54:27.937000,2025-12-12 11:05:46.324000,328278.387,amsv2,256,50,512,256,4,True,True
+No TFCL,大创\outputs\ablation_no_tfcl,123,2025-12-12 11:05:46.391000,2025-12-12 18:13:06.563000,25640.172,amsv2,256,50,512,256,4,True,True
+InceptionTime,大创\outputs\stage1_inceptiontime_final,42,2025-12-08 09:43:20.531000,2025-12-08 18:21:16.923000,31076.392,inceptiontime,96,50,512,256,4,True,True
+InceptionTime,大创\outputs\stage1_inceptiontime_final,123,2025-12-08 09:45:29.583000,2025-12-09 02:15:04.832000,59375.249,inceptiontime,96,50,512,256,4,True,True
+Frequency-only,大创\outputs\ablation_freq_only,42,2025-12-12 18:23:55.508000,2025-12-13 20:39:13.895000,94518.387,amsv2,128,50,512,256,1,True,True
+Frequency-only,大创\outputs\ablation_freq_only,123,2025-12-12 21:56:05.583000,2025-12-14 02:15:53.813000,101988.23,amsv2,128,50,512,256,1,True,True
